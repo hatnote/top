@@ -98,8 +98,8 @@
         <div class="container footer">
             <h2>Over</h2>
 	    <a name="about"></a>
-            <p>Lees het <a href="http://top.hatnote.com/en/wikipedia">archief</a>.</p>
-<p>Een dagelijkse lijst van de meest bezochte Wikipedia-artikelen, samengesteld door <a href="https://twitter.com/sklaporte">Stephen LaPorte</a> en <a href="https://twitter.com/mhashemi">Mahmoud Hashemi</a>. De lijst is ook beschikbaar in <a href="http://top.hatnote.com/about.html">andere talen</a>. Als u deze lijst interessant vindt, zult u ook genieten van <a href="http://weekly.hatnote.com">The Weeklypedia</a>, een wekelijks overzicht van de meest bewerkte Wikipedia-artikelen. Lees meer op de <a href="#">Hatnote Blog</a>.</p>
+            <p>Lees het <a href="http://top.hatnote.com/nl/wikipedia">archief</a>.</p>
+<p>Een dagelijkse lijst van de meest bezochte Wikipedia-artikelen, samengesteld door <a href="https://twitter.com/sklaporte">Stephen LaPorte</a> en <a href="https://twitter.com/mhashemi">Mahmoud Hashemi</a>. De lijst is ook beschikbaar in <a href="http://top.hatnote.com/about.html">andere talen</a>. Als u deze lijst interessant vindt, is <a href="http://weekly.hatnote.com">The Weeklypedia</a> misschien ook iets voor u: een wekelijks overzicht van de meest bewerkte Wikipedia-artikelen. Lees meer op de <a href="#">Hatnote Blog</a>.</p>
 <p>Deze pagina is mogelijk gemaakt door de <a href="https://wikimedia.org/api/rest_v1/?doc#!/Pageviews_data/get_metrics_\ pageviews_top_project_access_year_month_day">nieuwe paginaweergave-API van Wikipedia</a>, met mooie afbeeldingen en samenvattingen van de <a href="https://www.mediawiki.org/wiki/API:Query">MediaWiki API</a>. U vindt meer code en documentatie <a href="https://github.com/hatnote/top">op github</a>.</p>
 <p>Wilt u een lijst zien van de meest bezochte artikelen in een andere taal van Wikipedia? Wij ook! <a href="https://github.com/hatnote/top/issues">Stuur een verzoek</a> en laat het ons weten als u kunt helpen met het vertalen van de sjablonen.</p>
 <p><a href="https://twitter.com/hatnotable">@hatnotable</a></p>

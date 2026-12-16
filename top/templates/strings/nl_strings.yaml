@@ -55,16 +55,16 @@ streak: dagen op rij
 
 about_header: Over
 about_section: >-
-     <p>Lees het <a href="http://top.hatnote.com/en/wikipedia">archief</a>.</p>
+     <p>Lees het <a href="http://top.hatnote.com/nl/wikipedia">archief</a>.</p>
 
      <p>Een dagelijkse lijst van de meest bezochte Wikipedia-artikelen, samengesteld
      door <a href="https://twitter.com/sklaporte">Stephen LaPorte</a>
      en <a href="https://twitter.com/mhashemi">Mahmoud
      Hashemi</a>. De lijst is ook beschikbaar in <a
      href="http://top.hatnote.com/about.html">andere talen</a>. Als
-     u deze lijst interessant vindt, zult u ook genieten van <a
-     href="http://weekly.hatnote.com">The Weeklypedia</a>, een wekelijks
-     overzicht van de meest bewerkte Wikipedia-artikelen. Lees meer op de <a
+     u deze lijst interessant vindt, is <a
+     href="http://weekly.hatnote.com">The Weeklypedia</a> misschien ook
+     iets voor u: een wekelijks overzicht van de meest bewerkte Wikipedia-artikelen. Lees meer op de <a
      href="#">Hatnote Blog</a>.</p>
 
      <p>Deze pagina is mogelijk gemaakt door de <a
@@ -92,8 +92,8 @@ about_section: >-
 #------------------------------------------------------------------------------
 
 long_tweet: >-
-    Al {streak} dagen op rij was {title} het #{rank} meest
-    gelezen artikel op #{project} met {views} weergaven
+    {title} staat al {streak} dagen op rij in de lijst, nu op
+    #{rank} op #{project} met {views} weergaven
 
 medium_tweet: "{title} is {views} keer bekeken op #{project}"
 short_tweet: "{title} was #{rank} op #{project}"
@@ -102,7 +102,7 @@ short_tweet: "{title} was #{rank} op #{project}"
 # Archive page
 #------------------------------------------------------------------------------
 
-all_traffic_data: Alle verkeersgegevens
+all_traffic_data: Alle bezoekcijfers
 
 #----
 # RSS
@@ -110,8 +110,8 @@ all_traffic_data: Alle verkeersgegevens
 
 rss_intro: De nieuwe cijfers van de Nederlandstalige Wikipedia zijn binnen!
 rss_description: >-
-    <a href="{permalink|s}">{title}</a> kwam binnen op #{rank}, met {views_short}
-    weergaven{?streak_min}, voor de {streak_len}e dag op rij in de lijst
-    ({view_trend|s}{view_delta} weergaven sinds gisteren){/streak_min}.
+    <a href="{permalink|s}">{title}</a> staat op #{rank}, met {views_short}
+    weergaven{?streak_min}, en staat nu {streak_len} dagen op rij in de lijst
+    ({view_trend|s}{view_delta} weergaven ten opzichte van gisteren){/streak_min}.
 
 rss_read_more: Lees meer...
