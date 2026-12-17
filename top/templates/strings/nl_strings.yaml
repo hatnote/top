@@ -55,7 +55,7 @@ streak: dagen op rij
 
 about_header: Over
 about_section: >-
-     <p>Lees het <a href="http://top.hatnote.com/nl/wikipedia">archief</a>.</p>
+     <p>Bekijk het <a href="http://top.hatnote.com/nl/wikipedia">archief</a>.</p>
 
      <p>Een dagelijkse lijst van de meest bezochte Wikipedia-artikelen, samengesteld
      door <a href="https://twitter.com/sklaporte">Stephen LaPorte</a>
@@ -77,7 +77,7 @@ about_section: >-
      github</a>.</p>
 
      <p>Wilt u een lijst zien van de meest bezochte artikelen in een andere
-     taal van Wikipedia? Wij ook! <a
+     taalversie van Wikipedia? Wij ook! <a
      href="https://github.com/hatnote/top/issues">Stuur een verzoek</a>
      en laat het ons weten als u kunt helpen met het vertalen van de sjablonen.</p>
 
@@ -110,8 +110,9 @@ all_traffic_data: Alle bezoekcijfers
 
 rss_intro: De nieuwe cijfers van de Nederlandstalige Wikipedia zijn binnen!
 rss_description: >-
-    <a href="{permalink|s}">{title}</a> staat op #{rank}, met {views_short}
-    weergaven{?streak_min}, en staat nu {streak_len} dagen op rij in de lijst
+    <a href="{permalink|s}">{title}</a> stond op #{rank}, met {views_short}
+    weergaven{?streak_min}, en was daarmee {streak_len} dagen op rij in de
+    lijst te vinden
     ({view_trend|s}{view_delta} weergaven ten opzichte van gisteren){/streak_min}.
 
 rss_read_more: Lees meer...
