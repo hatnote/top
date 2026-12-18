@@ -3,9 +3,9 @@ import os
 import time
 import codecs
 import argparse
-from json import load
+from json import load, dumps
 from os import listdir
-from email.Utils import formatdate
+from email.utils import formatdate
 from os.path import join as pjoin, isdir, isfile, dirname
 from datetime import date, timedelta, datetime
 from dateutil.relativedelta import relativedelta
@@ -21,7 +21,9 @@ from utils import int_to_local_str
 from common import (DATA_PATH_TMPL,
                     TEMPLATE_PATH,
                     FEED_PATH_TMPL,
+                    FEED_FILE_TMPL,
                     LANG_PROJ_LINK_TMPL,
+                    DATE_PERMALINK_TMPL,
                     DEFAULT_LANG,
                     BASE_PATH,
                     LOCAL_LANG_MAP,
@@ -61,6 +63,14 @@ def choose_template(template, lang):
     return ret
 
 
+def manifest_file(lang):
+    # per-lang manifests make installs open the language they came from;
+    # the root manifest stays the manifest for the English/root pages
+    if lang == DEFAULT_LANG:
+        return 'manifest.json'
+    return 'manifest-%s.json' % lang
+
+
 def save_rendered(outfile_name, template_name, context):
     global ASHES_ENV  # retain laziness
     if not ASHES_ENV:
@@ -73,7 +83,7 @@ def save_rendered(outfile_name, template_name, context):
         out_file = codecs.open(outfile_name, 'w', 'utf-8')
     with out_file:
         out_file.write(rendered)
-    print 'successfully generated %s' % outfile_name
+    print('successfully generated %s' % outfile_name)
 
 
 def check_most_recent(lang=DEFAULT_LANG, project=DEFAULT_PROJECT):
@@ -146,6 +156,43 @@ def load_data(query_date, lang, project):
         data = load(data_file)
     return data
 
+def get_fetched_dt(query_date, lang, project):
+    "Return the data file's meta.fetched as a datetime (naive UTC), or None."
+    try:
+        data = load_data(query_date, lang, project)
+        return datetime.fromisoformat(data['meta']['fetched'])
+    except (IOError, OSError, KeyError, ValueError, TypeError):
+        return None
+
+
+def calc_next_drop_window(query_date, lang, project):
+    """Expected window for the next data drop: the day after the most recent
+    fetch, between the min and max fetch times-of-day observed over the last
+    3 days of data. Returns (min_dt, max_dt) naive UTC, or None."""
+    fetched_dts = [dt for dt in (get_fetched_dt(query_date - timedelta(days=i), lang, project)
+                                 for i in range(3)) if dt is not None]
+    if not fetched_dts:
+        return None
+    base_day = max(fetched_dts).date() + timedelta(days=1)
+    tods = [timedelta(hours=dt.hour, minutes=dt.minute, seconds=dt.second)
+            for dt in fetched_dts]
+    day_start = datetime(base_day.year, base_day.month, base_day.day)
+    return (day_start + min(tods), day_start + max(tods))
+
+
+def make_jsonld(data):
+    items = [{'@type': 'ListItem',
+              'position': a['rank'],
+              'url': a['url'],
+              'name': a['title']} for a in data.get('articles', [])]
+    doc = {'@context': 'https://schema.org',
+           '@type': 'ItemList',
+           'url': data['canonical_url'],
+           'numberOfItems': len(items),
+           'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+           'itemListElement': items}
+    return dumps(doc).replace('</', '<\\/')
+
 
 def save_chart(query_date, lang, project):
     data = load_data(query_date, lang, project)
@@ -174,7 +221,31 @@ def save_chart(query_date, lang, project):
     data['is_index'] = False
     data['project_lower'] = project
     data['lang'] = lang
+    data['manifest_file'] = manifest_file(lang)
     data.setdefault('meta', {})['generated'] = datetime.utcnow().isoformat()
+    fetched = data.get('meta', {}).get('fetched')
+    if fetched:
+        try:
+            fetched_dt = datetime.fromisoformat(fetched)
+        except (ValueError, TypeError):
+            fetched_dt = None
+        if fetched_dt:
+            data['data_from_iso'] = fetched_dt.strftime('%Y-%m-%dT%H:%M:%SZ')
+            data['data_from_display'] = fetched_dt.strftime('%Y-%m-%dT%H:%MZ')
+    if not data['next'] and data.get('data_from_iso'):
+        window = calc_next_drop_window(query_date, lang, project)
+        if window:
+            data['next_drop'] = {
+                'min_iso': window[0].strftime('%Y-%m-%dT%H:%M:%SZ'),
+                'max_iso': window[1].strftime('%Y-%m-%dT%H:%M:%SZ'),
+            }
+    data['canonical_url'] = DATE_PERMALINK_TMPL.format(
+        lang=lang, project=project, year=query_date.year,
+        month=query_date.month, day=query_date.day)
+    data['current_json'] = data['current'][:-len('.html')] + '.json'
+    if data.get('articles'):
+        data['og_image'] = data['articles'][0]['image_url']
+    data['jsonld'] = make_jsonld(data)
 
     outfile_name = HTML_PATH_TMPL.format(lang=lang,
                                          project=project,
@@ -232,6 +303,7 @@ def update_feeds(cur_date, lang, project, day_count=10):
                   'lang_name': LOCAL_LANG_MAP[lang],
                   'project': project.title(),
                   'canonical_url': canonical_url,
+                  'feed_url': 'https://top.hatnote.com/' + FEED_FILE_TMPL.format(lang=lang, project=project),
                   'cur_utc': to_rss_timestamp(datetime.now())}
 
     data_list = []
@@ -244,13 +316,15 @@ def update_feeds(cur_date, lang, project, day_count=10):
         try:
             date_i_data = load_data(date_i, lang, project)
         except IOError:
-            print 'no data found for %r' % date_i
+            print('no data found for %r' % date_i)
             continue
         # utc_pub_dt = isoparse(date_i_data['meta']['generated'])
         midnight_utc = datetime.utcfromtimestamp(0).timetz()
         pub_dt = datetime.combine(date_i, midnight_utc)
         date_i_data['pub_timestamp'] = to_rss_timestamp(pub_dt)
         date_i_data['summary'] = ASHES_ENV.render(summary_template, date_i_data)
+        if date_i_data.get('articles'):
+            date_i_data['og_image'] = date_i_data['articles'][0]['image_url']
         data_list.append(date_i_data)
     render_ctx['entries'] = data_list
     feed_path = FEED_PATH_TMPL.format(lang=lang, project=project)
@@ -347,6 +421,8 @@ def update_month(query_date, lang, project):
     month_name = get_month_names(locale=lang)
     weekdays = get_day_names(locale=lang)
     data = {'dir_depth': '../' * 4,
+            'lang': lang,
+            'manifest_file': manifest_file(lang),
             'month_name': month_name[month],
             'project': project.capitalize(),
             'full_lang': LOCAL_LANG_MAP[lang],
@@ -377,6 +453,8 @@ def update_month(query_date, lang, project):
 def update_year(year, lang, project):
     full_lang = LOCAL_LANG_MAP[lang]
     year_data = {'months': [],
+                 'lang': lang,
+                 'manifest_file': manifest_file(lang),
                  'year': year,
                  'local_year': int_to_local_str(year, locale=lang),
                  'project': project.capitalize(),
@@ -396,6 +474,8 @@ def update_year(year, lang, project):
 def update_project(lang, project):
     full_lang = LOCAL_LANG_MAP[lang]
     data = {'years': [],
+            'lang': lang,
+            'manifest_file': manifest_file(lang),
             'project': project.capitalize(),
             'full_lang': full_lang,
             'dir_depth': '../' * 2}
@@ -416,7 +496,9 @@ def update_lang(lang, project):
     # NOTE: the lang index is now a copy of the most recent chart
     full_lang = LOCAL_LANG_MAP[lang]
     lang_path = LANG_PATH.format(lang=lang)
-    lang_data = {'projects': [p.capitalize()
+    lang_data = {'lang': lang,
+                 'manifest_file': manifest_file(lang),
+                 'projects': [p.capitalize()
                               for p
                               in next(os.walk(lang_path))[1]],
                  'project': project.capitalize(),

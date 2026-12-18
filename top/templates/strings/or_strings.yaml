@@ -28,6 +28,8 @@ tagline: >-
 alt_tagline: >-
     ସବୁଦିନ ଅପଡେଟ ହେଉଥିବା ଓଡ଼ିଆ ଉଇକିପିଡ଼ିଆର ସର୍ବାଧିକ ପଠିତ ପ୍ରସଙ୍ଗସମୂହ ।
 
+html_dir: ''
+
 #------
 # Links
 #------------------------------------------------------------------------------
@@ -110,3 +112,11 @@ rss_description: >-
     ({view_trend|s}{view_delta} views since yesterday){/streak_min}.
 
 rss_read_more: Read more...
+
+#----------------------
+# Data freshness footer
+#------------------------------------------------------------------------------
+
+data_from_line: 'ତଥ୍ୟ ଆହରଣ ସମୟ: <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time>।'
+next_drop_range: 'ପରବର୍ତ୍ତୀ ତଥ୍ୟ ଅଦ୍ୟତନ [lo]–[hi] ଘଣ୍ଟା ମଧ୍ୟରେ ଆଶା କରାଯାଉଛି।'
+next_drop_soon: 'ପରବର୍ତ୍ତୀ ତଥ୍ୟ ଅଦ୍ୟତନ ଯେକୌଣସି ସମୟରେ ଆସିପାରେ।'

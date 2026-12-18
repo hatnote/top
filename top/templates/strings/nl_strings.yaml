@@ -28,6 +28,8 @@ tagline: >-
 alt_tagline: >-
     De meest bezochte artikelen op de Nederlandstalige Wikipedia, dagelijks bijgewerkt.
 
+html_dir: ''
+
 #------
 # Links
 #------------------------------------------------------------------------------
@@ -47,7 +49,7 @@ top: Terug naar boven
 
 views: weergaven
 from_yesterday: ten opzichte van gisteren
-streak: dagen op rij
+streak: dag(en) op rij
 
 #------------
 # About section
@@ -116,3 +118,11 @@ rss_description: >-
     ({view_trend|s}{view_delta} weergaven ten opzichte van gisteren){/streak_min}.
 
 rss_read_more: Lees meer...
+
+#----------------------
+# Data freshness footer
+#------------------------------------------------------------------------------
+
+data_from_line: 'Deze gegevens zijn opgehaald op <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time>.'
+next_drop_range: 'De volgende update wordt over [lo]–[hi] uur verwacht.'
+next_drop_soon: 'De volgende update kan elk moment komen.'

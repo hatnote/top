@@ -1,14 +1,13 @@
 
 import os
 
-from lithoxyl import Logger, SensibleSink, Formatter, StreamEmitter
-from lithoxyl.filters import ThresholdFilter
+from lithoxyl import Logger, SensibleSink, SensibleFilter, SensibleFormatter, StreamEmitter
 
 tlog = Logger('toplog')
 
-stderr_fmt = Formatter('{status_char}{end_local_iso8601_noms_notz} - {duration_secs}s - {record_name} - {message}')
+stderr_fmt = SensibleFormatter('{status_char}{iso_end_local_noms_notz} - {duration_s}s - {action_name} - {end_message}')
 stderr_emt = StreamEmitter('stderr')
-stderr_filter = ThresholdFilter(success='debug',
+stderr_filter = SensibleFilter(success='debug',
                                 failure='debug',
                                 exception='debug')
 stderr_sink = SensibleSink(formatter=stderr_fmt,
@@ -33,7 +32,7 @@ class DevDebugSink(object):
         if self.post_mortem:
             import pdb; pdb.post_mortem()
         if self.reraise:
-            raise exc_type, exc_obj, exc_tb
+            raise exc_obj.with_traceback(exc_tb)
 
 
 tlog.add_sink(DevDebugSink(post_mortem=os.getenv('TOP_PDB')))

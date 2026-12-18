@@ -28,6 +28,8 @@ tagline: >-
 alt_tagline: >-
     De mest besökta artiklarna på svenska Wikipedia, updaterad varje dag.
 
+html_dir: ''
+
 #------
 # Links
 #------------------------------------------------------------------------------
@@ -107,3 +109,11 @@ rss_description: >-
     ({view_trend|s}{view_delta} visningar sedan igår){/streak_min}.
 
 rss_read_more: Läs mer...
+
+#----------------------
+# Data freshness footer
+#------------------------------------------------------------------------------
+
+data_from_line: 'Dessa data hämtades <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time>.'
+next_drop_range: 'Nästa datauppdatering väntas om [lo]–[hi] timmar.'
+next_drop_soon: 'Nästa datauppdatering väntas när som helst.'

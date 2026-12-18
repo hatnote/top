@@ -28,6 +28,8 @@ tagline: >-
 alt_tagline: >-
     روزانہ کی بنیاد پر، سب سے زیادہ ملاحظہ کردہ اردو ویکیپیڈیا مضامین.
 
+html_dir: ' dir="rtl"'
+
 #------
 # Links
 #------------------------------------------------------------------------------
@@ -116,3 +118,11 @@ rss_description: >-
     ({view_trend|s}{view_delta} views since yesterday){/streak_min}.
 
 rss_read_more: مزید جانئیے...
+
+#----------------------
+# Data freshness footer
+#------------------------------------------------------------------------------
+
+data_from_line: 'یہ ڈیٹا بوقت <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time> کا ہے۔'
+next_drop_range: 'اگلی ڈیٹا اپڈیٹ [lo]–[hi] گھنٹوں میں متوقع ہے۔'
+next_drop_soon: 'اگلی ڈیٹا اپڈیٹ کسی بھی وقت متوقع ہے۔'

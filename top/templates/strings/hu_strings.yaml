@@ -28,6 +28,8 @@ tagline: >-
 alt_tagline: >-
     A magyar Wikipédia leglátogatottabb szócikkei, naponta frissítve.
 
+html_dir: ''
+
 #------
 # Links
 #------------------------------------------------------------------------------
@@ -112,3 +114,11 @@ rss_description: >-
     toplistában, ({view_trend|s}{view_delta} megtekintéssel tegnap óta){/streak_min}.
 
 rss_read_more: Olvass tovább...
+
+#----------------------
+# Data freshness footer
+#------------------------------------------------------------------------------
+
+data_from_line: 'Az adatok lekérve: <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time>.'
+next_drop_range: 'A következő adatfrissítés [lo]–[hi] órán belül várható.'
+next_drop_soon: 'A következő adatfrissítés bármelyik pillanatban várható.'

@@ -28,6 +28,8 @@ tagline: >-
 alt_tagline: >-
     Suomenkielisen Wikipedian luetuimmat artikkelit.
 
+html_dir: ''
+
 #------
 # Links
 #------------------------------------------------------------------------------
@@ -113,3 +115,11 @@ rss_description: >-
     ({view_trend|s}{view_delta} lukukertaa eilisestä){/streak_min}.
 
 rss_read_more: Lue lisää...
+
+#----------------------
+# Data freshness footer
+#------------------------------------------------------------------------------
+
+data_from_line: 'Nämä tiedot haettu <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time>.'
+next_drop_range: 'Seuraava datapäivitys odotettavissa [lo]–[hi] tunnin kuluessa.'
+next_drop_soon: 'Seuraava datapäivitys odotettavissa hetkenä minä hyvänsä.'
