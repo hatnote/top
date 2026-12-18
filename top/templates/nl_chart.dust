@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0d0f05">
+    <link rel="manifest" href="{dir_depth}{manifest_file}">
+    <link rel="apple-touch-icon" href="{dir_depth}img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="{dir_depth}img/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Top 100">
+    {>splash_links.dust/}
+    <title>{?is_index}Nederlandstalige Wikipedia Top 100{:else}Nederlandstalige Wikipedia Top 100 op {formatted_date}{/is_index}</title>
+    <meta name="description" content="De meest bezochte artikelen op de Nederlandstalige Wikipedia, dagelijks bijgewerkt.">
+    <link rel="canonical" href="{canonical_url}">
+    <meta property="og:site_name" content="Hatnote Top 100">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{?is_index}Nederlandstalige Wikipedia Top 100{:else}Nederlandstalige Wikipedia Top 100 op {formatted_date}{/is_index}">
+    <meta property="og:description" content="De meest bezochte artikelen op de Nederlandstalige Wikipedia, dagelijks bijgewerkt.">
+    <meta property="og:url" content="{canonical_url}">
+    {?og_image}<meta property="og:image" content="{og_image}">{/og_image}
+    <meta name="twitter:card" content="summary">
+    <link href="{dir_depth}css/fonts.css" rel="stylesheet" type="text/css">
+    <link href="{dir_depth}css/chart.css" rel="stylesheet" type="text/css">
+    <link href="{dir_depth}feeds/{lang}{project_lower}.rss" title="Nederlandstalige Wikipedia Top 100" type="application/rss+xml" rel="alternate">
+    <link href="{dir_depth}{current_json}" type="application/json" rel="alternate">
+    <script defer src="{dir_depth}js/top.js"></script>
+    <!--
+        Generated: {meta.generated}
+        Fetched: {meta.fetched}
+        Total Traffic: {total_traffic_short}
+    -->
+    <script type="application/ld+json">{jsonld|s}</script>
+</head>
+<body>
+    <div class="top-area">
+        <div class="top container">
+            <ul>
+                <li><a href="#about">Over</a></li>
+                <li><a href="{dir_depth}about.html" id="other-langs">Meer talen</a></li>
+                <li><a href="{dir_depth}feeds/{lang}{project_lower}.rss">Feed</a></li>
+                <li><a href="https://blog.hatnote.com/" target="_blank" rel="noopener">Blog</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="container">
+            <h1>Nederlandstalige Wikipedia <span class="ultra">Top 100</span></h1>
+            <p>De meest bezochte artikelen op de Nederlandstalige Wikipedia, dagelijks bijgewerkt. <a href="#about" class="learn">Meer informatie</a>...</p>
+            <div class="subtitle light">{?prev}<a class="issue_nav left" href="{dir_depth}{prev}">&larr;</a>{:else}<span class="left issue_nav"></span>{/prev}<p class="center date"><a href="{dir_depth}/{lang}/{project_lower}/{date.year}/{date.month}">{formatted_date}</a></p>{?next}<a class="issue_nav right" href="{dir_depth}{next}">&rarr;</a>{:else}<span class="right issue_nav"></span>{/next}
+            <br style="clear: left;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <ol class="chart">
+            {#articles}
+            <li class="row">
+                <div class="column rank">
+                    <p><a href="{dir_depth}{current}#rank-{rank}">{local_rank}</a></p>
+                </div>
+                <a class="column cover-art" href="{url}" target="_blank" rel="noopener"><img src="{image_url}" alt="{title}" loading="lazy" decoding="async"></a>
+                <div class="column label">
+                    <a id="rank-{rank}"></a>
+                    <a id="title-{article}"></a>
+                    <p class="sparkline-area"></p>
+                    <p class="title"><a href="{url}" target="_blank" rel="noopener">{title}</a><a href="{dir_depth}{current}#title-{article}"><img class="permalink" src="{dir_depth}img/permalink.png"></a></p>
+                    <p class="summary">{summary}</p>
+                    <div class="meta-area">
+                        <p class="views">{local_views_short} weergaven <span class="meta">({@gt key=streak_len value=1}<a href="{dir_depth}{prev}#title-{article}" class="yesterday">{/gt}{view_trend|s}{local_view_delta} ten opzichte van gisteren{@gt key=streak_len value=1}</a>{/gt})</span><span class="sparkline">{#history}{.}{@sep},{/sep}{/history}, {views}</span></p>
+                        <p class="streak">{@gt key=streak_len value=1}{local_streak_len} dag(en) op rij{:else}<span class="streak-one">{local_streak_len} dag(en) op rij</span>{/gt}</p>
+                        <a href="https://www.google.com/search?q={title|uc}" target="_blank" rel="noopener"><span class="ext-icon">&#x1F50D;</span></a>
+                        <a href="https://news.google.com/search?q={title|uc}&hl={lang}" target="_blank" rel="noopener"><span class="ext-icon">&#x1F5DE;&#xFE0F;</span></a>
+                    </div>
+                </div>
+            </li>
+            {/articles}
+        </ol>
+    </div>
+
+    <div class="end-nav">
+        <div class="container">
+            <div class="subtitle light">{?prev}<a class="issue_nav left" href="{dir_depth}{prev}">&larr;</a>{:else}<span class="left issue_nav"></span>{/prev}<p class="center date"><a href="./">{formatted_date}</a></p>{?next}<a class="issue_nav right" href="{dir_depth}{next}">&rarr;</a>{:else}<span class="right issue_nav"></span>{/next}
+            <br style="clear: left;" />
+            </div>
+        </div>
+    </div>
+    {?data_from_iso}<div class="data-meta-area">
+        <div class="container">
+            <p class="data-meta">Deze gegevens zijn opgehaald op <time dir="ltr" datetime="{data_from_iso}">{data_from_display}</time>.{?next_drop} <span id="next-drop" data-min="{next_drop.min_iso}" data-max="{next_drop.max_iso}" data-tmpl-range="De volgende update wordt over [lo]–[hi] uur verwacht." data-tmpl-soon="De volgende update kan elk moment komen."></span>{/next_drop}</p>
+        </div>
+    </div>{/data_from_iso}
+
+    <div class="footer-area">
+        <div class="container footer">
+            <h2>Over</h2>
+	    <a name="about"></a>
+            <p>Bekijk het <a href="http://top.hatnote.com/nl/wikipedia">archief</a>.</p>
+<p>Een dagelijkse lijst van de meest bezochte Wikipedia-artikelen, samengesteld door <a href="https://twitter.com/sklaporte">Stephen LaPorte</a> en <a href="https://twitter.com/mhashemi">Mahmoud Hashemi</a>. De lijst is ook beschikbaar in <a href="http://top.hatnote.com/about.html">andere talen</a>. Als u deze lijst interessant vindt, is <a href="http://weekly.hatnote.com">The Weeklypedia</a> misschien ook iets voor u: een wekelijks overzicht van de meest bewerkte Wikipedia-artikelen. Lees meer op de <a href="#">Hatnote Blog</a>.</p>
+<p>Deze pagina is mogelijk gemaakt door de <a href="https://wikimedia.org/api/rest_v1/?doc#!/Pageviews_data/get_metrics_\ pageviews_top_project_access_year_month_day">nieuwe paginaweergave-API van Wikipedia</a>, met mooie afbeeldingen en samenvattingen van de <a href="https://www.mediawiki.org/wiki/API:Query">MediaWiki API</a>. U vindt meer code en documentatie <a href="https://github.com/hatnote/top">op github</a>.</p>
+<p>Wilt u een lijst zien van de meest bezochte artikelen in een andere taalversie van Wikipedia? Wij ook! <a href="https://github.com/hatnote/top/issues">Stuur een verzoek</a> en laat het ons weten als u kunt helpen met het vertalen van de sjablonen.</p>
+<p><a href="https://twitter.com/hatnotable">@hatnotable</a></p>
+            <p><a href="{dir_depth}feeds/{lang}{project_lower}.rss"><img src="{dir_depth}img/feed.png"></a> <a href="#top" class="up">&uarr; Terug naar boven</a></p>
+        </div>
+    </div>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9LD7M2WME2"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9LD7M2WME2');</script>
+</body>
+</html>
